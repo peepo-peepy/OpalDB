@@ -7,13 +7,13 @@
   <link rel="icon" type="image/jpeg" href="./A93507B8-CBAB-41D0-A891-5ADFF99898BC.jpeg?v=opal-favicon-1">
   <link rel="apple-touch-icon" href="./A93507B8-CBAB-41D0-A891-5ADFF99898BC.jpeg?v=opal-favicon-1">
   <title>Opal Dashboard</title>
-  <link rel="stylesheet" href="./style.css?v=opal-logo-fix-20261229-2">
+  <link rel="stylesheet" href="./style.css?v=opal-copy-refresh-20261229-1">
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <a class="brand" href="#"><span class="brand-mark"><img src="./A93507B8-CBAB-41D0-A891-5ADFF99898BC.jpeg" alt="Opal logo"></span><span>opal<small>CONTROL CENTER</small></span></a>
-      <div class="nav-label">WORKSPACE</div>
+      <a class="brand" href="#"><span class="brand-mark"><img src="./A93507B8-CBAB-41D0-A891-5ADFF99898BC.jpeg" alt="Opal logo"></span><span>opal<small>DASHBOARD</small></span></a>
+      <div class="nav-label">MENU</div>
       <button class="nav-item active" data-view="overview">◫ <span>Overview</span></button>
       <button class="nav-item" data-view="servers">▦ <span>My servers</span></button>
       <div class="sidebar-bottom">
@@ -22,41 +22,41 @@
       </div>
     </aside>
     <main class="main">
-      <header class="topbar"><div><span class="eyebrow">OPAL / DASHBOARD</span><h1 id="pageTitle">Overview</h1></div><div id="profile" class="profile hidden"></div></header>
+      <header class="topbar"><div><span class="eyebrow">OPAL DASHBOARD</span><h1 id="pageTitle">Overview</h1></div><div id="profile" class="profile hidden"></div></header>
       <section id="loginPanel" class="login-panel">
-        <div class="orb"><img src="./A93507B8-CBAB-41D0-A891-5ADFF99898BC.jpeg" alt="Opal logo"></div><p class="eyebrow">DISCORD BOT CONTROL PANEL</p><h2>Manage your servers.<br><span>One clean workspace.</span></h2>
-        <p class="muted">Sign in with Discord to view servers where Opal is installed and that you have permission to manage.</p>
+        <div class="orb"><img src="./A93507B8-CBAB-41D0-A891-5ADFF99898BC.jpeg" alt="Opal logo"></div><p class="eyebrow">YOUR OPAL DASHBOARD</p><h2>Your servers,<br><span>all in one place.</span></h2>
+        <p class="muted">Sign in with Discord to see the servers where Opal is installed and manage your settings.</p>
         <a class="primary-button" id="loginButton" href="#">Continue with Discord <b>↗</b></a>
         <p class="fine">Opal never asks for your Discord password.</p>
       </section>
       <section id="dashboardPanel" class="hidden">
         <div id="overviewView">
-          <div class="welcome"><div><p class="eyebrow">YOUR WORKSPACE</p><h2>Welcome back<span id="welcomeName"></span>.</h2><p class="muted">Here's the current status of your Opal setup.</p></div><div class="welcome-gem"><img src="./A93507B8-CBAB-41D0-A891-5ADFF99898BC.jpeg" alt="Opal logo"></div></div>
+          <div class="welcome"><div><p class="eyebrow">YOUR MENU</p><h2>Welcome back<span id="welcomeName"></span>.</h2><p class="muted">Here's what's happening with Opal right now.</p></div><div class="welcome-gem"><img src="./A93507B8-CBAB-41D0-A891-5ADFF99898BC.jpeg" alt="Opal logo"></div></div>
           <div class="stats">
-            <article class="stat-card"><span>OPAL STATUS</span><strong id="botStatus">—</strong><small>Backend connection</small></article>
-            <article class="stat-card"><span>YOUR SERVERS</span><strong id="serverCount">0</strong><small>Servers you can manage</small></article>
-            <article class="stat-card"><span>SLASH COMMANDS</span><strong id="commandCount">50</strong><small>Registered command modules</small></article>
+            <article class="stat-card"><span>BOT STATUS</span><strong id="botStatus">—</strong><small>Connection to Opal</small></article>
+            <article class="stat-card"><span>SERVERS YOU MANAGE</span><strong id="serverCount">0</strong><small>Available in your dashboard</small></article>
+            <article class="stat-card"><span>AVAILABLE COMMANDS</span><strong id="commandCount">50</strong><small>Ready to use</small></article>
           </div>
-          <div class="section-heading"><div><p class="eyebrow">QUICK ACCESS</p><h2>Your servers</h2></div><button class="text-button" data-view="servers">View all →</button></div>
+          <div class="section-heading"><div><p class="eyebrow">YOUR SERVERS</p><h2>Your servers</h2></div><button class="text-button" data-view="servers">View all →</button></div>
           <div id="serverGrid" class="server-grid"></div>
         </div>
         <div id="serversView" class="hidden">
-          <div class="section-heading"><div><p class="eyebrow">SERVER CONFIGURATION</p><h2>My servers</h2><p class="muted">Only servers where Opal is installed and you can manage settings appear here.</p></div><a class="primary-button" href="https://discord.com/oauth2/authorize?client_id=1587320427628462193&permissions=0&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener noreferrer">Invite Opal ↗</a></div>
+          <div class="section-heading"><div><p class="eyebrow">SERVER LIST</p><h2>My servers</h2><p class="muted">These are the servers where Opal is installed and you have permission to change settings.</p></div><a class="primary-button" href="https://discord.com/oauth2/authorize?client_id=1587320427628462193&permissions=0&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener noreferrer">Invite Opal ↗</a></div>
           <div id="allServers" class="server-grid"></div>
         </div>
         <div id="settingsView" class="hidden">
           <button id="backServers" class="text-button">← Back to servers</button>
-          <div class="server-heading"><div id="selectedIcon" class="server-icon large">◆</div><div><p class="eyebrow">SERVER SETTINGS</p><h2 id="selectedName">Server</h2><p class="muted" id="selectedId"></p></div></div>
+          <div class="server-heading"><div id="selectedIcon" class="server-icon large">◆</div><div><p class="eyebrow">SETTINGS</p><h2 id="selectedName">Server</h2><p class="muted" id="selectedId"></p></div></div>
           <div class="settings-layout">
-            <article class="settings-card"><p class="eyebrow">GENERAL</p><h3>Command prefix</h3><p class="muted">Choose the prefix used by Opal's prefix-based commands. This setting is saved per server.</p><label for="prefixInput">PREFIX</label><div class="prefix-row"><input id="prefixInput" maxlength="5" value="!"><button id="savePrefix" class="primary-button">Save changes</button></div><p id="prefixMessage" class="form-message"></p></article>
-            <article class="settings-card"><p class="eyebrow">SERVER INFORMATION</p><h3>Roles</h3><p class="muted">Roles visible to Opal in this server.</p><div id="roleList" class="role-list">Select a server to load roles.</div></article>
+            <article class="settings-card"><p class="eyebrow">GENERAL</p><h3>Command prefix</h3><p class="muted">Set the prefix for Opal's text commands. This is saved separately for each server.</p><label for="prefixInput">PREFIX</label><div class="prefix-row"><input id="prefixInput" maxlength="5" value="!"><button id="savePrefix" class="primary-button">Save changes</button></div><p id="prefixMessage" class="form-message"></p></article>
+            <article class="settings-card"><p class="eyebrow">SERVER ROLES</p><h3>Roles</h3><p class="muted">Roles Opal can see in this server.</p><div id="roleList" class="role-list">Select a server to load roles.</div></article>
           </div>
           <div class="settings-extra">
-          <article class="settings-card"><p class="eyebrow">WELCOME</p><h3>Welcome messages</h3><p class="muted">Post a custom message when someone joins. Use {user} and {server}.</p><label class="setting-row"><span>Enable welcome messages</span><input id="welcomeEnabled" type="checkbox"></label><label for="welcomeChannel">WELCOME CHANNEL</label><select id="welcomeChannel"><option value="">Choose a channel</option></select><label for="welcomeMessage">MESSAGE</label><textarea id="welcomeMessage" rows="3" maxlength="1000">Welcome {user} to {server}!</textarea><button class="primary-button" id="saveWelcome">Save welcome settings</button></article>
-          <article class="settings-card"><p class="eyebrow">MODERATION</p><h3>Mod-log channel</h3><p class="muted">Log member joins and deleted messages in a staff channel.</p><label for="modLogChannel">LOG CHANNEL</label><select id="modLogChannel"><option value="">Disabled</option></select><button class="primary-button" id="saveModeration">Save moderation settings</button></article>
-          <article class="settings-card"><p class="eyebrow">ROLES</p><h3>Automatic role</h3><p class="muted">Assign this role when a member joins. Opal's role must be higher.</p><label for="autoRole">AUTO-ROLE</label><select id="autoRole"><option value="">Disabled</option></select><button class="primary-button" id="saveAutoRole">Save role settings</button></article>
-          <article class="settings-card"><p class="eyebrow">APPEARANCE</p><h3>Embed colour</h3><p class="muted">Colour setting for embeds that use Opal's shared appearance configuration.</p><label for="embedColor">HEX COLOUR</label><div class="color-line"><input id="embedColor" type="color" value="#ffffff"><input id="embedColorText" value="#ffffff" maxlength="7"></div><button class="primary-button" id="saveAppearance">Save appearance</button></article>
-          <article class="settings-card"><p class="eyebrow">COMMANDS</p><h3>Enable or disable commands</h3><p class="muted">Disabled commands are blocked for non-administrators in this server.</p><div id="commandList" class="command-list">Loading commands…</div><button class="primary-button" id="saveCommands">Save command settings</button></article>
+          <article class="settings-card"><p class="eyebrow">WELCOME</p><h3>Welcome messages</h3><p class="muted">Post a custom message when someone joins. Use {user} and {server}.</p><label class="setting-row"><span>Enable welcome messages</span><input id="welcomeEnabled" type="checkbox"></label><label for="welcomeChannel">POST WELCOMES IN</label><select id="welcomeChannel"><option value="">Choose a channel</option></select><label for="welcomeMessage">MESSAGE</label><textarea id="welcomeMessage" rows="3" maxlength="1000">Welcome {user} to {server}!</textarea><button class="primary-button" id="saveWelcome">Save welcome settings</button></article>
+          <article class="settings-card"><p class="eyebrow">MODERATION</p><h3>Mod-log channel</h3><p class="muted">Log member joins and deleted messages in a staff channel.</p><label for="modLogChannel">POST LOGS IN</label><select id="modLogChannel"><option value="">Disabled</option></select><button class="primary-button" id="saveModeration">Save moderation settings</button></article>
+          <article class="settings-card"><p class="eyebrow">ROLES</p><h3>Automatic role</h3><p class="muted">Assign this role when a member joins. Opal's role must be higher.</p><label for="autoRole">ROLE TO ASSIGN</label><select id="autoRole"><option value="">Disabled</option></select><button class="primary-button" id="saveAutoRole">Save role settings</button></article>
+          <article class="settings-card"><p class="eyebrow">APPEARANCE</p><h3>Embed colour</h3><p class="muted">Choose the colour Opal uses for embeds that support this setting.</p><label for="embedColor">EMBED COLOUR</label><div class="color-line"><input id="embedColor" type="color" value="#ffffff"><input id="embedColorText" value="#ffffff" maxlength="7"></div><button class="primary-button" id="saveAppearance">Save appearance</button></article>
+          <article class="settings-card"><p class="eyebrow">COMMANDS</p><h3>Enable or disable commands</h3><p class="muted">Members without administrator permissions won't be able to use commands you turn off.</p><div id="commandList" class="command-list">Loading commands…</div><button class="primary-button" id="saveCommands">Save command settings</button></article>
           </div>
         </div>
       </section>
