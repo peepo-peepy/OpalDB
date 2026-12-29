@@ -147,3 +147,94 @@ input,select,textarea{color-scheme:dark}
   max-height: 100% !important;
   object-fit: cover !important;
 }
+
+
+/* Final logo sizing and viewport containment */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+.app-shell {
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: 250px minmax(0, 1fr);
+}
+.main {
+  min-width: 0;
+  overflow-x: clip;
+}
+.brand {
+  min-width: 0;
+}
+.brand-mark {
+  display: block !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  overflow: hidden !important;
+  border-radius: 9px !important;
+  background: #202020 !important;
+}
+.brand-mark img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 34px !important;
+  max-height: 34px !important;
+  object-fit: cover !important;
+}
+.orb {
+  display: block !important;
+  width: 48px !important;
+  height: 48px !important;
+  margin: 0 auto 18px !important;
+  overflow: hidden !important;
+  border-radius: 50% !important;
+}
+.orb img {
+  display: block !important;
+  width: 48px !important;
+  height: 48px !important;
+  max-width: 48px !important;
+  max-height: 48px !important;
+  object-fit: cover !important;
+}
+.welcome-gem {
+  display: block !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  overflow: hidden !important;
+  border-radius: 50% !important;
+}
+.welcome-gem img {
+  display: block !important;
+  width: 42px !important;
+  height: 42px !important;
+  max-width: 42px !important;
+  max-height: 42px !important;
+  object-fit: cover !important;
+}
+@media (max-width: 800px) {
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+  }
+  .main {
+    width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .welcome {
+    min-width: 0;
+    gap: 12px;
+  }
+  .welcome > div:first-child {
+    min-width: 0;
+  }
+}
