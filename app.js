@@ -11,7 +11,7 @@ const request = async (path, options = {}) => {
     headers: { "Content-Type": "application/json", ...(authToken ? { Authorization: "Bearer " + authToken } : {}), ...(options.headers || {}) } });
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
-    throw new Error(body.error || (response.status === 401 ? "Please sign in again." : "Request failed."));
+    throw new Error(body.error || (response.status === 401 ? "Your session has expired. Please sign in again." : "Something went wrong. Please try again."));
   }
   return response.json();
 };
@@ -26,7 +26,7 @@ function serverCard(server) {
   else icon.textContent = server.name.slice(0, 1).toUpperCase();
   const copy = document.createElement("div");
   const name = document.createElement("strong"); name.textContent = server.name;
-  const sub = document.createElement("small"); sub.textContent = "Manage server settings →";
+  const sub = document.createElement("small"); sub.textContent = "Open server settings →";
   copy.append(name, sub); button.append(icon, copy);
   button.addEventListener("click", () => openServer(server));
   return button;
@@ -34,7 +34,7 @@ function serverCard(server) {
 function renderServers() {
   for (const id of ["serverGrid", "allServers"]) {
     const container = $(id); container.replaceChildren();
-    if (!servers.length) { const empty = document.createElement("div"); empty.className = "empty"; empty.textContent = "No manageable servers with Opal installed were found."; container.append(empty); }
+    if (!servers.length) { const empty = document.createElement("div"); empty.className = "empty"; empty.textContent = "No servers found. Make sure Opal is installed and you have permission to manage the server."; container.append(empty); }
     else servers.forEach(server => container.append(serverCard(server)));
   }
 }
@@ -54,7 +54,7 @@ async function loadExtraSettings(server){
  const list=$("commandList");list.replaceChildren();commands.commands.forEach(name=>{const row=document.createElement("div");row.className="command-item";const label=document.createElement("span");label.textContent="/"+name;const check=document.createElement("input");check.type="checkbox";check.dataset.command=name;check.checked=!(settings.disabledCommands||[]).includes(name);row.append(label,check);list.append(row);});
  }catch(error){toast(error.message);}
 }
-async function saveExtraSettings(payload){if(!selectedServer)return;try{await request(`/api/servers/${selectedServer.id}/settings`,{method:"PATCH",body:JSON.stringify(payload)});toast("Settings saved.");}catch(error){toast(error.message);}}
+async function saveExtraSettings(payload){if(!selectedServer)return;try{await request(`/api/servers/${selectedServer.id}/settings`,{method:"PATCH",body:JSON.stringify(payload)});toast("Your changes have been saved.");}catch(error){toast(error.message);}}
 
 function showView(view) {
   $("overviewView").classList.toggle("hidden", view !== "overview");
@@ -68,7 +68,7 @@ async function openServer(server) {
   $("selectedName").textContent = server.name; $("selectedId").textContent = server.id;
   const icon = $("selectedIcon"); icon.replaceChildren(); const url = avatarUrl(server);
   if (url) { const img = document.createElement("img"); img.src = url; img.alt = ""; icon.append(img); } else icon.textContent = server.name.slice(0,1);
-  $("roleList").textContent = "Loading roles…"; $("prefixMessage").textContent = "";
+  $("roleList").textContent = "Loading server roles…"; $("prefixMessage").textContent = "";
   try {
     const [settings, roles] = await Promise.all([
       request(`/api/servers/${server.id}/settings`),
@@ -87,7 +87,7 @@ async function openServer(server) {
   } catch (error) { $("roleList").textContent = error.message; }
 }
 async function init() {
-  if (!API || API.includes("YOUR-ALTARE")) { $("connectionText").textContent = "API URL not configured"; return; }
+  if (!API || API.includes("YOUR-ALTARE")) { $("connectionText").textContent = "Dashboard connection is not set up"; return; }
   const params = new URLSearchParams(location.search);
   const ticket = params.get("ticket");
   if (ticket) {
@@ -101,11 +101,11 @@ async function init() {
   $("loginButton").href = API + "/api/auth/login";
   try {
     const health = await request("/api/health");
-    $("connectionText").textContent = health.online ? "API connected" : "Bot offline";
+    $("connectionText").textContent = health.online ? "Connected to Opal" : "Opal is offline";
     $("connectionText").parentElement.classList.toggle("online", health.online);
     $("botStatus").textContent = health.online ? "Online" : "Offline";
     $("commandCount").textContent = health.commands;
-  } catch { $("connectionText").textContent = "API unavailable"; }
+  } catch { $("connectionText").textContent = "Could not connect to Opal"; }
   try {
     const data = await request("/api/auth/me");
     servers = data.servers; renderServers();
@@ -135,7 +135,7 @@ $("savePrefix").addEventListener("click", async () => {
     const data = await request(`/api/servers/${selectedServer.id}/settings`, {
       method: "PATCH", body: JSON.stringify({ prefix: $("prefixInput").value })
     });
-    $("prefixInput").value = data.prefix; $("prefixMessage").textContent = "Prefix saved."; toast("Server prefix updated.");
+    $("prefixInput").value = data.prefix; $("prefixMessage").textContent = "Your prefix has been saved."; toast("Prefix updated.");
   } catch (error) { $("prefixMessage").textContent = error.message; }
 });
 $("logoutButton").addEventListener("click", async () => {
